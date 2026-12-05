@@ -1,0 +1,509 @@
+{
+  "last_node_id": 9,
+  "last_link_id": 9,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Load3D",
+      "pos": [
+        -420,
+        180
+      ],
+      "size": [
+        400,
+        550
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": null
+        },
+        {
+          "name": "mesh_path",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "normal",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "camera_info",
+          "type": "LOAD3D_CAMERA",
+          "links": null
+        },
+        {
+          "name": "recording_video",
+          "type": "VIDEO",
+          "links": null
+        },
+        {
+          "name": "model_3d",
+          "type": "FILE_3D",
+          "links": [
+            8,
+            9
+          ]
+        },
+        {
+          "name": "model_3d_info",
+          "type": "LOAD3D_MODEL_INFO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "Load3D"
+      },
+      "widgets_values": [
+        "none",
+        {
+          "image": "",
+          "mask": "",
+          "normal": "",
+          "recording": "",
+          "camera_info": {},
+          "model_3d_info": []
+        },
+        512,
+        512
+      ]
+    },
+    {
+      "id": 2,
+      "type": "CCTechUniRigSkeletonModelLoader",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        300,
+        180
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "skeleton_model",
+          "type": "CCTECH_UNIRIG_SKELETON_MODEL",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CCTechUniRigSkeletonModelLoader"
+      },
+      "widgets_values": [
+        "skeleton.safetensors",
+        "fp32"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "CCTechUniRigSkinModelLoader",
+      "pos": [
+        350,
+        450
+      ],
+      "size": [
+        300,
+        180
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "skinning_model",
+          "type": "CCTECH_UNIRIG_SKINNING_MODEL",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CCTechUniRigSkinModelLoader"
+      },
+      "widgets_values": [
+        "skin.safetensors",
+        "fp32"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "CCTechUniRigExtractSkeleton",
+      "pos": [
+        350,
+        0
+      ],
+      "size": [
+        320,
+        330
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mesh",
+          "type": "MESH",
+          "link": 1
+        },
+        {
+          "name": "skeleton_model",
+          "type": "CCTECH_UNIRIG_SKELETON_MODEL",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mesh",
+          "type": "MESH",
+          "links": null
+        },
+        {
+          "name": "skeleton",
+          "type": "CCTECH_UNIRIG_SKELETON",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "skeleton_info",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CCTechUniRigExtractSkeleton"
+      },
+      "widgets_values": [
+        42,
+        "fixed",
+        "articulationxl",
+        0,
+        5,
+        1.5,
+        2048
+      ]
+    },
+    {
+      "id": 5,
+      "type": "CCTechUniRigApplySkinning",
+      "pos": [
+        740,
+        100
+      ],
+      "size": [
+        300,
+        180
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "skeleton",
+          "type": "CCTECH_UNIRIG_SKELETON",
+          "link": 3
+        },
+        {
+          "name": "skinning_model",
+          "type": "CCTECH_UNIRIG_SKINNING_MODEL",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rig",
+          "type": "CCTECH_UNIRIG_RIG",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "rig_info",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CCTechUniRigApplySkinning"
+      },
+      "widgets_values": [
+        128,
+        1
+      ]
+    },
+    {
+      "id": 6,
+      "type": "UniRigPreserveOriginalGLB",
+      "pos": [
+        1100,
+        100
+      ],
+      "size": [
+        320,
+        140
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "original_glb",
+          "type": "FILE_3D_GLB,FILE_3D",
+          "link": 9
+        },
+        {
+          "name": "rig",
+          "type": "CCTECH_UNIRIG_RIG",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "preserved_rigged_glb",
+          "type": "FILE_3D_GLB",
+          "links": [
+            6,
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UniRigPreserveOriginalGLB"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 7,
+      "type": "SaveGLB",
+      "pos": [
+        1460,
+        100
+      ],
+      "size": [
+        300,
+        100
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mesh",
+          "type": "MESH,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_OBJ,FILE_3D_FBX,FILE_3D_STL,FILE_3D_USDZ,FILE_3D_PLY,FILE_3D_SPLAT,FILE_3D_SPZ,FILE_3D_KSPLAT,FILE_3D_SPLAT_ANY,FILE_3D_POINT_CLOUD_ANY,FILE_3D",
+          "link": 6
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveGLB"
+      },
+      "widgets_values": [
+        "3d/unirig_preserved"
+      ]
+    },
+    {
+      "id": 8,
+      "type": "Preview3DAdvanced",
+      "pos": [
+        1460,
+        300
+      ],
+      "size": [
+        400,
+        550
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_3d",
+          "type": "FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_FBX,FILE_3D_OBJ,FILE_3D_STL,FILE_3D_USDZ,FILE_3D",
+          "link": 7
+        },
+        {
+          "name": "model_3d_info",
+          "type": "LOAD3D_MODEL_INFO",
+          "link": null
+        },
+        {
+          "name": "camera_info",
+          "type": "LOAD3D_CAMERA",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model_3d",
+          "type": "FILE_3D",
+          "links": null
+        },
+        {
+          "name": "model_3d_info",
+          "type": "LOAD3D_MODEL_INFO",
+          "links": null
+        },
+        {
+          "name": "camera_info",
+          "type": "LOAD3D_CAMERA",
+          "links": null
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Preview3DAdvanced",
+        "Model Config": {
+          "upDirection": "original",
+          "materialMode": "original",
+          "showSkeleton": true
+        }
+      },
+      "widgets_values": [
+        "",
+        512,
+        512
+      ]
+    },
+    {
+      "id": 9,
+      "type": "Get3DComponents",
+      "pos": [
+        25,
+        180
+      ],
+      "size": [
+        250,
+        100
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_3d",
+          "type": "FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_OBJ,FILE_3D_STL,FILE_3D",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mesh",
+          "type": "MESH",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Get3DComponents"
+      },
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [
+      1,
+      9,
+      0,
+      4,
+      0,
+      "MESH"
+    ],
+    [
+      2,
+      2,
+      0,
+      4,
+      1,
+      "CCTECH_UNIRIG_SKELETON_MODEL"
+    ],
+    [
+      3,
+      4,
+      1,
+      5,
+      0,
+      "CCTECH_UNIRIG_SKELETON"
+    ],
+    [
+      4,
+      3,
+      0,
+      5,
+      1,
+      "CCTECH_UNIRIG_SKINNING_MODEL"
+    ],
+    [
+      5,
+      5,
+      0,
+      6,
+      1,
+      "CCTECH_UNIRIG_RIG"
+    ],
+    [
+      6,
+      6,
+      0,
+      7,
+      0,
+      "FILE_3D_GLB"
+    ],
+    [
+      7,
+      6,
+      0,
+      8,
+      0,
+      "FILE_3D_GLB"
+    ],
+    [
+      8,
+      1,
+      6,
+      9,
+      0,
+      "FILE_3D"
+    ],
+    [
+      9,
+      1,
+      6,
+      6,
+      0,
+      "FILE_3D"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}
